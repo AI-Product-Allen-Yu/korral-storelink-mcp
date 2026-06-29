@@ -1,0 +1,41 @@
+{
+  "name": "korral-storelink-mcp",
+  "version": "1.0.0",
+  "description": "MCP server exposing Korral's StoreLink inventory & POS data via collapsed, agent-friendly tools (Stdio transport).",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "korral-storelink-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean:logs": "node -e \"const{rmSync}=require('fs');for(const f of ['logs/fde_debug.log','logs/buyer_audit.log'])rmSync(f,{force:true});console.log('Cleared demo logs.')\""
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "korral",
+    "storelink",
+    "inventory"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "esbuild": "^0.23.0",
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  }
+}
